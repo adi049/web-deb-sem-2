@@ -1,0 +1,30 @@
+DJ SHAGGY — AUTH + MUSIC CART HOTFIX
+=====================================
+
+Fixes:
+1. Shared Supabase admin authorization now strips the Bearer prefix correctly.
+   The previous regex was over-escaped and could reject valid access tokens as
+   "Invalid or expired session".
+2. Music Library and homepage Add to Cart use the Library-level price
+   (library_price, falling back to pack_price for compatibility).
+3. Supabase data was updated without deleting any library, folder, track, or audio:
+   - Bollywood Originals Samples is published and purchasable at ₹999.
+   - The old ₹999 price was moved from its child folder to the root library.
+   - Child folders no longer carry individual prices.
+
+IMPORTANT — DEPLOY EDGE FUNCTIONS
+Run from this SOURCE-CODE folder:
+  supabase functions deploy settings
+  supabase functions deploy music-library
+  supabase functions deploy orders
+  supabase functions deploy bundles
+
+The shared _shared/core.ts change is bundled automatically by the Supabase CLI.
+Then run:
+  npm ci
+  npm run build
+
+Upload the contents of dist/ to Hostinger public_html only after the build passes.
+
+The separate "bolly" root library in the database has no price, so its Add to Cart
+button remains disabled until you set a Library price and publish it in Admin.

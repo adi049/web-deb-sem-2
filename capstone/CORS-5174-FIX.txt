@@ -1,0 +1,14 @@
+DJ SHAGGY - LOCAL DEVELOPMENT CORS FIX
+
+Shared Edge Function CORS handling now supports local Vite origins with numeric
+ports, including:
+- http://localhost:5173 and http://127.0.0.1:5173
+- http://localhost:5174 and http://127.0.0.1:5174
+- http://localhost:5176 and http://127.0.0.1:5176
+
+Other local Vite ports are also supported. Production origins remain controlled
+by the ALLOWED_ORIGINS Edge Function secret. The handler includes Supabase client
+preflight headers and an OPTIONS max-age.
+
+Deploy all configured functions from this folder with DEPLOY-SUPABASE.bat.
+Do not reset the production database.

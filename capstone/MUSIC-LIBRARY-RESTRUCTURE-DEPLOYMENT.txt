@@ -1,0 +1,42 @@
+DJ SHAGGY — MUSIC LIBRARY RESTRUCTURE
+======================================
+
+Changes in this source:
+- Music hierarchy is now Library -> optional Folder -> Tracks.
+- Tracks may be uploaded directly into a library or into its first-level folders.
+- Library price is the only music price; folders and tracks inherit it.
+- Public Music Library and homepage show root playlists; tracks are fetched only after opening a library/folder.
+- Add to Cart is available for published, priced libraries.
+- Admin can delete a library/folder with its contained tracks and stored audio.
+- Bundles admin has a separate selector for published Music Libraries.
+- Orders Edge Function validates library prices server-side.
+- Audio preview elements disable browser download controls where supported.
+
+Supabase:
+The additive migrations 011_music_library_commerce and 012_flatten_music_library_hierarchy
+were applied to project mvoitbxqwpemvcqakhcs. Existing audio and rows were preserved.
+No track/folder rows were intentionally deleted.
+
+Deploy the updated Edge Functions from SOURCE-CODE:
+  supabase functions deploy music-library
+  supabase functions deploy orders
+  supabase functions deploy bundles
+
+Then build:
+  npm ci
+  npm run build
+
+Upload the contents of SOURCE-CODE/dist to Hostinger public_html after a successful build.
+
+Important:
+- Set the library price in Admin > Music Library > Edit Library. Publish the library and enable
+  "Sell this entire library as one playlist".
+- Individual track and folder prices are not used for purchase. The complete library price applies.
+- Bundles can include catalogue playlists and/or complete Music Libraries. Keep the selections
+  in their separate sections in the bundle editor.
+- Payment verification and Google Drive delivery remain manual as configured in the store.
+- Browser download controls are hidden where supported, but no web page can prevent all audio capture.
+
+Build verification:
+The build could not be completed in this environment because npm dependency installation was
+interrupted. Run the commands above locally and resolve any TypeScript/build errors before deployment.
